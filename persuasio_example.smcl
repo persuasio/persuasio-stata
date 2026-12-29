@@ -1,9 +1,9 @@
 {smcl}
-{com}{sf}{ul off}{txt}{.-}
+{txt}{sf}{ul off}{.-}
       name:  {res}<unnamed>
-       {txt}log:  {res}/Users/sokbaelee/Dropbox/Github/persuasio-stata/persuasio_example.smcl
+       {txt}log:  {res}persuasio_example.smcl
   {txt}log type:  {res}smcl
- {txt}opened on:  {res}20 Nov 2022, 13:31:12
+ {txt}opened on:  {res}29 Dec 2026, 13:27:53
 {txt}
 {com}. ************************************************
 . **** Examples for Stata module "persuasio" *****
@@ -79,7 +79,7 @@ Note: 80% conf. interval is based on normal approximation
        Conf. interval is missing if covariates are present.
        Use option bootstrap for that case.
  
-Reference: Jun and Lee (2022), arXiv:1812.02276 [econ.EM]
+Reference: Jun and Lee (2023), Journal of Political Economy
 
 {com}. 
 . set seed 339487731
@@ -106,12 +106,12 @@ Bootstrap replications ({res}100{txt})
 ..................................................    50
 ..................................................   100
 {res}
-{txt}{col 1}Bootstrap results{col 60}{lalign 13:Number of obs}{col 73} = {res}{ralign 3:701}
-{txt}{col 60}{lalign 13:Replications}{col 73} = {res}{ralign 3:100}
-{p2colset 7 16 20 2}{...}
+{txt}Bootstrap results{col 49}Number of obs{col 67}= {res}       701
+{txt}{col 49}Replications{col 67}= {res}       100
+{p2colset 7 17 21 2}{...}
 
-{txt}{p2col :Command:}{res:aprlb voteddem_all post, model("") }{p_end}
-{p2colset 10 16 20 2}{...}
+{txt}{p2col :command:}aprlb voteddem_all post, model("") {p_end}
+{p2colset 10 17 21 2}{...}
 {p2col :coef:}{res:e(lb_coef)}{p_end}
 {res}{txt}(running {bf:aprub} on estimation sample)
 
@@ -120,24 +120,24 @@ Bootstrap replications ({res}100{txt})
 ..................................................    50
 ..................................................   100
 {res}
-{txt}{col 1}Bootstrap results{col 60}{lalign 13:Number of obs}{col 73} = {res}{ralign 3:701}
-{txt}{col 60}{lalign 13:Replications}{col 73} = {res}{ralign 3:100}
-{p2colset 7 16 20 2}{...}
+{txt}Bootstrap results{col 49}Number of obs{col 67}= {res}       701
+{txt}{col 49}Replications{col 67}= {res}       100
+{p2colset 7 17 21 2}{...}
 
-{txt}{p2col :Command:}{res:aprub voteddem_all readsome post, model("") }{p_end}
-{p2colset 10 16 20 2}{...}
+{txt}{p2col :command:}aprub voteddem_all readsome post, model("") {p_end}
+{p2colset 10 17 21 2}{...}
 {p2col :coef:}{res:e(ub_coef)}{p_end}
  
 {hline 25}{c TT}{hline 40}
                Parameter {c |}{col 28}Bound Estimate{col 48}80% Conf. Interval
 {hline 25}{c +}{hline 40}
- Average Persuasion Rate {c |}{res}{col 27} .070732 {col 33} .634288 {col 47} .023039 {col 53} .657453 
+ Average Persuasion Rate {c |}{res}{col 27} .070732 {col 33} .634288 {col 47} .029437 {col 53} .653419 
 {txt}{hline 25}{c BT}{hline 40}
  
 Note: 80% conf. interval is based on percentile bootstrap.
      The conf. level is one-sided for the lower and upper bounds separately.
  
-Reference: Jun and Lee (2022), arXiv:1812.02276 [econ.EM]
+Reference: Jun and Lee (2023), Journal of Political Economy
 
 {com}.         
 . * The second example conducts inference on LPR when y,t,z are observed.
@@ -165,10 +165,10 @@ Note: 80% conf. interval is based on normal approximation.
    Conf. interval is missing (given as [0,1])  if interactions are
    allowed between x and z. Use option bootstrap for that case.
  
-Reference: Jun and Lee (2022), arXiv:1812.02276 [econ.EM]
+Reference: Jun and Lee (2023), Journal of Political Economy
 
 {com}. 
-. * The third example conducts inference on APR and LPR when y,z are observed only.               
+. * The third example conducts inference on APR when y,z are observed only.
 . 
 . persuasio yz voteddem_all post, level(80) method("normal")
  
@@ -188,7 +188,7 @@ Reference: Jun and Lee (2022), arXiv:1812.02276 [econ.EM]
  
 Note: 80% one-sided conf. interval is based on normal approximation.
  
-Reference: Jun and Lee (2022), arXiv:1812.02276 [econ.EM]
+Reference: Jun and Lee (2023), Journal of Political Economy
 
 {com}. 
 . * The fourth example considers the case when we have summary statistics on Pr(y=1|z) and/or Pr(t=1|z).
@@ -201,34 +201,94 @@ Reference: Jun and Lee (2022), arXiv:1812.02276 [econ.EM]
 {txt}  6{com}. {c )-}
 {txt}
 {com}. persuasio calc voteddem_all_1 voteddem_all_0 readsome_1 readsome_0
- 
-{txt}{hline 62}
-{bf:calc4persuasio:} Calculate the effect of persuasion when info.
-   on Pr(y=1|z) and/or Pr(t=1|z) for each z=0,1 is available
- 
+{txt} 
+{hline 62}
+{bf:calc4persuasio:} Persuasion bounds from summary probabilities
 {hline 25}{c TT}{hline 37}
                Parameter {c |}{col 26} Lower Bound {col 45} Upper Bound 
 {hline 25}{c +}{hline 37}
- Average Persuasion Rate {c |}{res}{col 28} .070732 {col 47} .783217 
-   {txt}Local Persuasion Rate {c |}{res}{col 28}  .77591 {col 47}       1 
+ Average Persuasion Rate {c |}{res}{col 28} .070732{col 47} .783217
+   {txt}Local Persuasion Rate {c |}{res}{col 28}  .77591{col 47}       1
 {txt}{hline 25}{c BT}{hline 37}
-
+Note: The model and these summaries guarantee local well-definedness.
+ 
 
 {com}. 
 . persuasio calc voteddem_all_1 voteddem_all_0
- 
-{txt}{hline 62}
-{bf:calc4persuasio:} Calculate the effect of persuasion when info.
-   on Pr(y=1|z) and/or Pr(t=1|z) for each z=0,1 is available
- 
+{txt} 
+{hline 62}
+{bf:calc4persuasio:} Persuasion bounds from summary probabilities
 {hline 25}{c TT}{hline 37}
                Parameter {c |}{col 26} Lower Bound {col 45} Upper Bound 
 {hline 25}{c +}{hline 37}
- Average Persuasion Rate {c |}{res}{col 28} .070732 {col 47}       1 
-   {txt}Local Persuasion Rate {c |}{res}{col 28} .070732 {col 47}       1 
+ Average Persuasion Rate {c |}{res}{col 28} .070732{col 47}       1
+   {txt}Local Persuasion Rate {c |}{res}{col 28} .070732{col 47}       1
 {txt}{hline 25}{c BT}{hline 37}
+Note: Exposure rates are not supplied; the model assumes a strict positive first stage.
+Note: The model and these summaries guarantee local well-definedness.
  
-Note: Exposure rates, Pr(t=1|z) for z=0,1, are missing.
+
+{com}. 
+. * More examples with summary statistics only (no inference or bootstrap).
+. * Below-one local upper endpoint, approximately .662.
+. persuasio calc .711 .660 .737 0
+{txt} 
+{hline 62}
+{bf:calc4persuasio:} Persuasion bounds from summary probabilities
+{hline 25}{c TT}{hline 37}
+               Parameter {c |}{col 26} Lower Bound {col 45} Upper Bound 
+{hline 25}{c +}{hline 37}
+ Average Persuasion Rate {c |}{res}{col 28}     .15{col 47} .923529
+   {txt}Local Persuasion Rate {c |}{res}{col 28}     .15{col 47} .662338
+{txt}{hline 25}{c BT}{hline 37}
+Note: The model and these summaries guarantee local well-definedness.
+ 
+
+{com}. * Zero LPR with guaranteed definedness; APR retains its own bounds.
+. persuasio calc .2 .2 .8 .1
+{txt} 
+{hline 62}
+{bf:calc4persuasio:} Persuasion bounds from summary probabilities
+{hline 25}{c TT}{hline 37}
+               Parameter {c |}{col 26} Lower Bound {col 45} Upper Bound 
+{hline 25}{c +}{hline 37}
+ Average Persuasion Rate {c |}{res}{col 28}       0{col 47} .333333
+   {txt}Local Persuasion Rate {c |}{res}{col 28}       0{col 47}       0
+{txt}{hline 25}{c BT}{hline 37}
+Note: The local persuasion rate is zero whenever it is well-defined.
+Note: The model and these summaries guarantee local well-definedness.
+ 
+
+{com}. * Zero LPR whenever well-defined; summaries alone do not guarantee definedness.
+. persuasio calc .6 .6 .6 .2
+{txt} 
+{hline 62}
+{bf:calc4persuasio:} Persuasion bounds from summary probabilities
+{hline 25}{c TT}{hline 37}
+               Parameter {c |}{col 26} Lower Bound {col 45} Upper Bound 
+{hline 25}{c +}{hline 37}
+ Average Persuasion Rate {c |}{res}{col 28}       0{col 47}       1
+   {txt}Local Persuasion Rate {c |}{res}{col 28}       0{col 47}       0
+{txt}{hline 25}{c BT}{hline 37}
+Note: The local persuasion rate is zero whenever it is well-defined.
+Note: These summaries do not guarantee local well-definedness.
+ 
+
+{com}. * APR is [0,1), while LPR is defined zero under the strict first stage.
+. persuasio calc 0 0
+{txt} 
+{hline 62}
+{bf:calc4persuasio:} Persuasion bounds from summary probabilities
+{hline 25}{c TT}{hline 37}
+               Parameter {c |}{col 26} Lower Bound {col 45} Upper Bound 
+{hline 25}{c +}{hline 37}
+ Average Persuasion Rate {c |}{res}{col 28}       0{col 47}       1
+   {txt}Local Persuasion Rate {c |}{res}{col 28}       0{col 47}       0
+{txt}{hline 25}{c BT}{hline 37}
+Note: Exposure rates are not supplied; the model assumes a strict positive first stage.
+Note: The local persuasion rate is zero whenever it is well-defined.
+Note: The model and these summaries guarantee local well-definedness.
+Note: APR identified set is [0,1); upper value 1 is a supremum, not attained.
  
 
 {com}. 
@@ -261,7 +321,7 @@ Note: 95% conf. interval is based on normal approximation
        Conf. interval is missing if covariates are present.
        Use option bootstrap for that case.
  
-Reference: Jun and Lee (2022), arXiv:1812.02276 [econ.EM]
+Reference: Jun and Lee (2023), Journal of Political Economy
 
 {com}. 
 . set seed 339487731
@@ -288,12 +348,12 @@ Bootstrap replications ({res}100{txt})
 ..................................................    50
 ..................................................   100
 {res}
-{txt}{col 1}Bootstrap results{col 60}{lalign 13:Number of obs}{col 73} = {res}{ralign 3:701}
-{txt}{col 60}{lalign 13:Replications}{col 73} = {res}{ralign 3:100}
-{p2colset 7 16 20 2}{...}
+{txt}Bootstrap results{col 49}Number of obs{col 67}= {res}       701
+{txt}{col 49}Replications{col 67}= {res}       100
+{p2colset 7 17 21 2}{...}
 
-{txt}{p2col :Command:}{res:aprlb voteddem_all post MZwave2, model("") }{p_end}
-{p2colset 10 16 20 2}{...}
+{txt}{p2col :command:}aprlb voteddem_all post MZwave2, model("") {p_end}
+{p2colset 10 17 21 2}{...}
 {p2col :coef:}{res:e(lb_coef)}{p_end}
 {res}{txt}(running {bf:aprub} on estimation sample)
 
@@ -302,24 +362,24 @@ Bootstrap replications ({res}100{txt})
 ..................................................    50
 ..................................................   100
 {res}
-{txt}{col 1}Bootstrap results{col 60}{lalign 13:Number of obs}{col 73} = {res}{ralign 3:701}
-{txt}{col 60}{lalign 13:Replications}{col 73} = {res}{ralign 3:100}
-{p2colset 7 16 20 2}{...}
+{txt}Bootstrap results{col 49}Number of obs{col 67}= {res}       701
+{txt}{col 49}Replications{col 67}= {res}       100
+{p2colset 7 17 21 2}{...}
 
-{txt}{p2col :Command:}{res:aprub voteddem_all readsome post MZwave2, model("") }{p_end}
-{p2colset 10 16 20 2}{...}
+{txt}{p2col :command:}aprub voteddem_all readsome post MZwave2, model("") {p_end}
+{p2colset 10 17 21 2}{...}
 {p2col :coef:}{res:e(ub_coef)}{p_end}
  
 {hline 25}{c TT}{hline 40}
                Parameter {c |}{col 28}Bound Estimate{col 48}80% Conf. Interval
 {hline 25}{c +}{hline 40}
- Average Persuasion Rate {c |}{res}{col 27}  .07193 {col 33} .635677 {col 47} .023165 {col 53} .659189 
+ Average Persuasion Rate {c |}{res}{col 27}  .07193 {col 33} .635677 {col 47} .029222 {col 53} .655141 
 {txt}{hline 25}{c BT}{hline 40}
  
 Note: 80% conf. interval is based on percentile bootstrap.
      The conf. level is one-sided for the lower and upper bounds separately.
  
-Reference: Jun and Lee (2022), arXiv:1812.02276 [econ.EM]
+Reference: Jun and Lee (2023), Journal of Political Economy
 
 {com}. * display estimation results
 . mat list e(apr_est)     
@@ -332,7 +392,7 @@ r1 {res} .07193046  .63567656
 {res}
 {txt}e(apr_ci)[1,2]
            c1         c2
-r1 {res} .02316534  .65918896
+r1 {res} .02922181  .65514114
 {reset}
 {com}. persuasio apr voteddem_all readsome post MZwave2, ///
 >         level(80) model("interaction") method("bootstrap") nboot(100)
@@ -356,12 +416,12 @@ Bootstrap replications ({res}100{txt})
 ..................................................    50
 ..................................................   100
 {res}
-{txt}{col 1}Bootstrap results{col 60}{lalign 13:Number of obs}{col 73} = {res}{ralign 3:701}
-{txt}{col 60}{lalign 13:Replications}{col 73} = {res}{ralign 3:100}
-{p2colset 7 16 20 2}{...}
+{txt}Bootstrap results{col 49}Number of obs{col 67}= {res}       701
+{txt}{col 49}Replications{col 67}= {res}       100
+{p2colset 7 17 21 2}{...}
 
-{txt}{p2col :Command:}{res:aprlb voteddem_all post MZwave2, model("interaction") }{p_end}
-{p2colset 10 16 20 2}{...}
+{txt}{p2col :command:}aprlb voteddem_all post MZwave2, model("interaction") {p_end}
+{p2colset 10 17 21 2}{...}
 {p2col :coef:}{res:e(lb_coef)}{p_end}
 {res}{txt}(running {bf:aprub} on estimation sample)
 
@@ -370,24 +430,24 @@ Bootstrap replications ({res}100{txt})
 ..................................................    50
 ..................................................   100
 {res}
-{txt}{col 1}Bootstrap results{col 60}{lalign 13:Number of obs}{col 73} = {res}{ralign 3:701}
-{txt}{col 60}{lalign 13:Replications}{col 73} = {res}{ralign 3:100}
-{p2colset 7 16 20 2}{...}
+{txt}Bootstrap results{col 49}Number of obs{col 67}= {res}       701
+{txt}{col 49}Replications{col 67}= {res}       100
+{p2colset 7 17 21 2}{...}
 
-{txt}{p2col :Command:}{res:aprub voteddem_all readsome post MZwave2, model("interaction") }{p_end}
-{p2colset 10 16 20 2}{...}
+{txt}{p2col :command:}aprub voteddem_all readsome post MZwave2, model("interaction") {p_end}
+{p2colset 10 17 21 2}{...}
 {p2col :coef:}{res:e(ub_coef)}{p_end}
  
 {hline 25}{c TT}{hline 40}
                Parameter {c |}{col 28}Bound Estimate{col 48}80% Conf. Interval
 {hline 25}{c +}{hline 40}
- Average Persuasion Rate {c |}{res}{col 27} .072479 {col 33} .637766 {col 47} .029776 {col 53} .664669 
+ Average Persuasion Rate {c |}{res}{col 27} .072479 {col 33} .637766 {col 47} .026383 {col 53} .663505 
 {txt}{hline 25}{c BT}{hline 40}
  
 Note: 80% conf. interval is based on percentile bootstrap.
      The conf. level is one-sided for the lower and upper bounds separately.
  
-Reference: Jun and Lee (2022), arXiv:1812.02276 [econ.EM]
+Reference: Jun and Lee (2023), Journal of Political Economy
 
 {com}. * display estimation results
 . mat list e(apr_est)     
@@ -400,10 +460,10 @@ r1 {res} .07247888  .63776611
 {res}
 {txt}e(apr_ci)[1,2]
            c1         c2
-r1 {res} .02977579  .66466922
+r1 {res} .02638253  .66350523
 {reset}
 {com}. 
-. * The second example conducts inference on APR and LPR when y,z are observed with a covariate, MZwave2.                 
+. * The second example conducts inference on LPR when y,t,z are observed with a covariate, MZwave2.
 . 
 . persuasio lpr voteddem_all readsome post MZwave2, level(80) 
  
@@ -428,7 +488,7 @@ Note: 80% conf. interval is based on normal approximation.
    Conf. interval is missing (given as [0,1])  if interactions are
    allowed between x and z. Use option bootstrap for that case.
  
-Reference: Jun and Lee (2022), arXiv:1812.02276 [econ.EM]
+Reference: Jun and Lee (2023), Journal of Political Economy
 
 {com}. set seed 339487731      
 {txt}
@@ -453,12 +513,12 @@ Bootstrap replications ({res}100{txt})
 ..................................................    50
 ..................................................   100
 {res}
-{txt}{col 1}Bootstrap results{col 60}{lalign 13:Number of obs}{col 73} = {res}{ralign 3:701}
-{txt}{col 60}{lalign 13:Replications}{col 73} = {res}{ralign 3:100}
-{p2colset 7 16 20 2}{...}
+{txt}Bootstrap results{col 49}Number of obs{col 67}= {res}       701
+{txt}{col 49}Replications{col 67}= {res}       100
+{p2colset 7 17 21 2}{...}
 
-{txt}{p2col :Command:}{res:lpr4ytz voteddem_all readsome post MZwave2, model("interaction") }{p_end}
-{p2colset 10 16 20 2}{...}
+{txt}{p2col :command:}lpr4ytz voteddem_all readsome post MZwave2, model("interaction") {p_end}
+{p2colset 10 17 21 2}{...}
 {p2col :coef:}{res:e(lpr_coef)}{p_end}
  
 {hline 25}{c TT}{hline 40}
@@ -469,7 +529,7 @@ Bootstrap replications ({res}100{txt})
  
 Note: 80% conf. interval is based on percentile bootstrap.
  
-Reference: Jun and Lee (2022), arXiv:1812.02276 [econ.EM]
+Reference: Jun and Lee (2023), Journal of Political Economy
 
 {com}. * display estimation results
 . mat list e(lpr_est)     
@@ -487,9 +547,9 @@ r1 {res}  0   1
 {com}. 
 . log close
       {txt}name:  {res}<unnamed>
-       {txt}log:  {res}/Users/sokbaelee/Dropbox/Github/persuasio-stata/persuasio_example.smcl
+       {txt}log:  {res}persuasio_example.smcl
   {txt}log type:  {res}smcl
- {txt}closed on:  {res}20 Nov 2022, 13:31:29
+ {txt}closed on:  {res}29 Dec 2026, 13:28:01
 {txt}{.-}
 {smcl}
 {txt}{sf}{ul off}
