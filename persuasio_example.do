@@ -48,7 +48,7 @@ persuasio apr voteddem_all readsome post, ///
 		
 persuasio lpr voteddem_all readsome post, level(80) method("normal") 
 
-* The third example conducts inference on APR and LPR when y,z are observed only. 		
+* The third example conducts inference on APR when y,z are observed only.
 
 persuasio yz voteddem_all post, level(80) method("normal")
 
@@ -63,6 +63,16 @@ foreach var in voteddem_all readsome {
 persuasio calc voteddem_all_1 voteddem_all_0 readsome_1 readsome_0
 
 persuasio calc voteddem_all_1 voteddem_all_0
+
+* More examples with summary statistics only (no inference or bootstrap).
+* Below-one local upper endpoint, approximately .662.
+persuasio calc .711 .660 .737 0
+* Zero LPR with guaranteed definedness; APR retains its own bounds.
+persuasio calc .2 .2 .8 .1
+* Zero LPR whenever well-defined; summaries alone do not guarantee definedness.
+persuasio calc .6 .6 .6 .2
+* APR is [0,1), while LPR is defined zero under the strict first stage.
+persuasio calc 0 0
 
 
 *************************************
@@ -85,7 +95,7 @@ persuasio apr voteddem_all readsome post MZwave2, ///
 mat list e(apr_est)	
 mat list e(apr_ci)		
 
-* The second example conducts inference on APR and LPR when y,z are observed with a covariate, MZwave2. 		
+* The second example conducts inference on LPR when y,t,z are observed with a covariate, MZwave2.
 
 persuasio lpr voteddem_all readsome post MZwave2, level(80) 
 set seed 339487731	
