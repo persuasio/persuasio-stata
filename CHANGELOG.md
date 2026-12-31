@@ -1,6 +1,14 @@
 # Changes
 
-## Version 0.2.2 (29 December 2026)
+## Version 0.2.3 (December 31, 2026)
+
+- `persuasio apr` and `persuasio lpr`: the output now says "when outcome, treatment and instrument are observed". It
+  previously said "instrument" twice.
+- Spelling and wording corrected in the help files and manual, with one date format throughout.
+
+No calculation has changed: all results are the same as in version 0.2.2.
+
+## Version 0.2.2 (December 29, 2026)
 
 - `calc4persuasio`: corrects the upper bound on the local persuasion rate when exposure rates are supplied. It was always
   reported as 1; it can be smaller.

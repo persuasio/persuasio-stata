@@ -6,9 +6,13 @@
 
 - License: GPL-3
 
-- Version: 0.2.2
+- Version: 0.2.3
 
 ## News
+
+- Updates on December 31, 2026 (version 0.2.3):
+
+	1. Wording corrected in the output and help files. All results are the same as in version 0.2.2.
 
 - Updates on December 29, 2026 (version 0.2.2):
 
@@ -36,7 +40,7 @@ This repository contains `persuasio` command that estimates the effect of persua
 
 The Stata module `persuasio` can be installed from within Stata by typing `ssc install persuasio`.
 
-**Note:** New versions are posted here first and then submitted to SSC, so the SSC version may be older than the one in this repository. The version number is shown at the end of `help persuasio`. To use the latest version before it reaches SSC, download [persuasio_v0.2.2.zip](persuasio_v0.2.2.zip) and place the `.ado` and `.sthlp` files in your personal ado directory (type `adopath` in Stata to find it).
+**Note:** New versions are posted here first and then submitted to SSC, so the SSC version may be older than the one in this repository. The version number is shown at the end of `help persuasio`. To use the latest version before it reaches SSC, download [persuasio_v0.2.3.zip](persuasio_v0.2.3.zip) and place the `.ado` and `.sthlp` files in your personal ado directory (type `adopath` in Stata to find it).
 
 ## Included ado-files (8 files):
 
