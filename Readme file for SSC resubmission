@@ -1,18 +1,18 @@
 ---------------------------------------------------------------------------------
 Readme file for Statistical Software Components (SSC) Archive resubmission
-Date: 29 December 2026
+Date: December 31, 2026
 Contact information: Sokbae Lee, Columbia University, email: sl3841@columbia.edu
 Stata module: persuasio
-Version: 0.2.2
+Version: 0.2.3
 ---------------------------------------------------------------------------------
 
-- Updates on December 29, 2026: 
+- Updates on December 31, 2026 (since version 0.2.1): 
 
 	1. calc4persuasio uses the corrected upper bound on the local persuasion rate and checks its inputs.
 
 	2. aprub computes the standard error without covariates directly from the group means.
 
-	3. The output and help files cite the published article.
+	3. The output and help files cite the published article, and their wording is corrected.
 
 --------------------
 

@@ -3,7 +3,7 @@
       name:  {res}<unnamed>
        {txt}log:  {res}persuasio_example.smcl
   {txt}log type:  {res}smcl
- {txt}opened on:  {res}29 Dec 2026, 13:27:53
+ {txt}opened on:  {res}31 Dec 2026, 13:57:30
 {txt}
 {com}. ************************************************
 . **** Examples for Stata module "persuasio" *****
@@ -61,7 +61,7 @@ if did not {c |}         week
  
 {txt}{hline 65}
 {bf:persuasio4ytz:} Causal inference on the Average Persuasion Rate
- when outcome, instrument and instrument are observed
+ when outcome, treatment and instrument are observed
 {hline 65}
  
  - Binary outcome: voteddem_all
@@ -89,7 +89,7 @@ Reference: Jun and Lee (2023), Journal of Political Economy
  
 {txt}{hline 65}
 {bf:persuasio4ytz:} Causal inference on the Average Persuasion Rate
- when outcome, instrument and instrument are observed
+ when outcome, treatment and instrument are observed
  along with covariates
 {hline 65}
  
@@ -146,7 +146,7 @@ Reference: Jun and Lee (2023), Journal of Political Economy
  
 {txt}{hline 65}
 {bf:persuasio4ytz2lpr:} Causal inference on the local Persuasion rate
- when outcome, instrument and instrument are observed
+ when outcome, treatment and instrument are observed
 {hline 65}
  
  - Binary outcome: voteddem_all
@@ -303,7 +303,7 @@ Note: APR identified set is [0,1); upper value 1 is a supremum, not attained.
  
 {txt}{hline 65}
 {bf:persuasio4ytz:} Causal inference on the Average Persuasion Rate
- when outcome, instrument and instrument are observed
+ when outcome, treatment and instrument are observed
 {hline 65}
  
  - Binary outcome: voteddem_all
@@ -331,7 +331,7 @@ Reference: Jun and Lee (2023), Journal of Political Economy
  
 {txt}{hline 65}
 {bf:persuasio4ytz:} Causal inference on the Average Persuasion Rate
- when outcome, instrument and instrument are observed
+ when outcome, treatment and instrument are observed
  along with covariates
 {hline 65}
  
@@ -399,7 +399,7 @@ r1 {res} .02922181  .65514114
  
 {txt}{hline 65}
 {bf:persuasio4ytz:} Causal inference on the Average Persuasion Rate
- when outcome, instrument and instrument are observed
+ when outcome, treatment and instrument are observed
  along with covariates
 {hline 65}
  
@@ -469,7 +469,7 @@ r1 {res} .02638253  .66350523
  
 {txt}{hline 65}
 {bf:persuasio4ytz2lpr:} Causal inference on the local Persuasion rate
- when outcome, instrument and instrument are observed
+ when outcome, treatment and instrument are observed
 {hline 65}
  
  - Binary outcome: voteddem_all
@@ -497,7 +497,7 @@ Reference: Jun and Lee (2023), Journal of Political Economy
  
 {txt}{hline 65}
 {bf:persuasio4ytz2lpr:} Causal inference on the local persuasion rate
- when outcome, instrument and instrument are observed
+ when outcome, treatment and instrument are observed
 {hline 65}
  
  - Binary outcome: voteddem_all
@@ -549,7 +549,7 @@ r1 {res}  0   1
       {txt}name:  {res}<unnamed>
        {txt}log:  {res}persuasio_example.smcl
   {txt}log type:  {res}smcl
- {txt}closed on:  {res}29 Dec 2026, 13:28:01
+ {txt}closed on:  {res}31 Dec 2026, 13:57:37
 {txt}{.-}
 {smcl}
 {txt}{sf}{ul off}
